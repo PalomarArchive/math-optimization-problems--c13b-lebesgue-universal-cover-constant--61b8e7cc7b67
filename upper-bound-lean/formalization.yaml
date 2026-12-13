@@ -1,0 +1,153 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Upper Bound C_13b < 211023203 / 250000000 on Lebesgue's Convex Universal Covering Constant"
+  description: >-
+    Self-contained Lean 4.36.0 + Mathlib v4.36.0 formalization establishing the
+    unconditional upper bound C_13b < 211023203 / 250000000 = 0.8440928120 on
+    Lebesgue's convex universal covering constant, strictly improving Philip Gibbs's
+    (2018) upper bound 0.8440935944. Formalizes the full planar geometry pipeline
+    directly from Mathlib definitions: constant-width orbiform completion, Pal's
+    circumscribed regular-hexagon placement, slanted Pal hexagon at sigma = 7747 / 5000
+    degrees, Gibbs's Propositions 9* and 10* corner avoidance, Q44 fixed-point
+    interval arithmetic and ODE coordinate soundness, a 17-box Stage 3 quadtree
+    overlap cover, 63-pair Stage 4 continuous-rotation IVT and D_6 LP-dual
+    certificates over 2,016 angle entries, 38-chord Gamma* separation with 320
+    implicit Gamma_L panels, and an explicit 1,209-plane convex universal cover
+    K_poly with certified Lebesgue area below 211023203 / 250000000. All steps are
+    proved using only standard axioms [propext, Classical.choice, Quot.sound]
+    without native_decide.
+  authors:
+    - "G. Du"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.MG"
+  msc2020:
+    - "52C15"
+    - "52A10"
+    - "65G20"
+
+sources:
+  - title: "Optimization Problems: Constant 13b (Lebesgue's universal covering constant, convex)"
+    contributors:
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/13b.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/13b.md"
+    relationship: "background"
+    note: >-
+      Public problem table defining C_13b (Lebesgue's convex universal covering
+      constant) and tracking lower and upper bounds.
+  - title: "An Upper Bound for Lebesgue's Covering Problem"
+    authors:
+      - "Philip Gibbs"
+    id: "arxiv:1810.10089"
+    type: "paper"
+    location: "https://arxiv.org/abs/1810.10089"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Establishes the prior upper bound 0.8440935944 for Lebesgue's universal
+      covering problem via slanted hexagonal shaving and double-entry analysis.
+  - title: "The Lebesgue Universal Covering Problem"
+    authors:
+      - "John C. Baez"
+      - "Karine Bagdasaryan"
+      - "Philip Gibbs"
+    id: "arxiv:1502.01251"
+    type: "paper"
+    location: "https://arxiv.org/abs/1502.01251"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Background exposition of Pal's theorem, Sprague's and Hansen's covers,
+      and constant-width orbiform reductions for Lebesgue's covering problem.
+
+status:
+  scope: >-
+    Complete formal proof of C13b.c13b_lebesgue_universal_cover_ub on Mathlib v4.36.0
+    using only [propext, Classical.choice, Quot.sound], with no sorry in the
+    proof development (excluding the Comparator placeholder in Challenge.lean).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "C13b.c13b_lebesgue_universal_cover_ub"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        AI assistants developed and revised the formal statements and proofs and used compiler diagnostics to repair
+        mismatches.
+
+related_formalizations:
+  - id: "https://github.com/ethan-keller/moser-worm-improved-bounds/tree/9a3394130fe4f7b1df6ffdeffda16601795d9ce4"
+    relationship: "adapts"
+    note: >-
+      Triangle-volume foundation in upper-bound-lean/LebesgueCover/Defs.lean
+      is adapted from MoserWorm/Common/Area.lean and MoserWorm/Common/Defs.lean (Apache-2.0, Copyright (c) 2026
+      Ethan Keller; see LICENSE and NOTICE).
+
+fidelity:
+  divergences: >-
+    Formalizes Lebesgue's convex universal covering constant directly in Mathlib
+    on Plane := Complex with Euclidean isometries (translations, rotations, and
+    reflections via Plane ≃ᵢ Plane) and 2D Lebesgue measure MeasureTheory.volume.
+    Limitation: the proved upper bound C_13b < 211023203 / 250000000 = 0.8440928120
+    does not determine the exact value of Lebesgue's convex universal covering constant.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Machine-checked in Lean 4.36.0 under standard axioms
+    [propext, Classical.choice, Quot.sound] only. No independent human or
+    third-party referee report accompanies this formalization.
+
+alignment:
+  namespace: "C13b"
+  statements:
+    - source: "teorth/optimizationproblems constant 13b (Lebesgue's convex universal covering constant upper bound)"
+      lean: "C13b.c13b_lebesgue_universal_cover_ub"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proves lebesgueUniversalCoverConst < ENNReal.ofReal (211023203 / 250000000)
+        and existence of a convex universal cover K : Set Plane with
+        volume K < ENNReal.ofReal (211023203 / 250000000).
+    - source: "Unconditional 5-stage Q44 slanted-Pal and Gamma* universal covering assembly"
+      lean: "C13b.c13b_lebesgue_universal_cover_ub_proof"
+      module: "LebesgueCover.MainProof"
+      status: "proved"
+      note: >-
+        Combines planar geometry and polygon volume bounds (LebesgueCover.Defs,
+        LebesgueCover.PolygonSound), orbiform completion and Pal's hexagon
+        placement (LebesgueCover.ConstantWidth), Q44 interval arithmetic and ODE
+        soundness (LebesgueCover.IntervalCore, LebesgueCover.IntervalSound,
+        LebesgueCover.CertCore, LebesgueCover.GibbsBase, LebesgueCover.GibbsODE),
+        Stage 4 IVT/LP-dual soundness (LebesgueCover.Stage4Sound), Prop 9*/10*
+        and double-entry reduction (LebesgueCover.GibbsCover), Stage 5 Gamma_L /
+        Gamma* / K_poly soundness (LebesgueCover.Stage5Sound), and balanced
+        sharded kernel certificates (LebesgueCover.Shards.*).
+
+acknowledgements: >-
+  Built on Lean 4.36.0 and Mathlib v4.36.0. Triangle-volume foundation in
+  LebesgueCover/Defs.lean adapted from Apache-2.0 MoserWorm (MoserWorm/Common/Area.lean and MoserWorm/Common/Defs.lean,
+  Copyright (c) 2026 Ethan Keller). Builds upon the Lebesgue universal covering
+  literature of Pal (1920), Baez-Bagdasaryan-Gibbs (2015), and Gibbs (2018).
