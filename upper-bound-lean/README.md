@@ -52,8 +52,8 @@ External specification checking is not invoked by `lake build` and must be run s
 - **`[BBG2015]`** J. C. Baez, K. Bagdasaryan, and P. Gibbs, *The Lebesgue universal covering problem*, J. Comput. Geom. 6 (2015), no. 1, 288–299, `arXiv:1502.01251`.
 - **`[Gib2018]`** P. Gibbs, *An Upper Bound for Lebesgue's Covering Problem*, `arXiv:1810.10089` (2018).
 - **`[Du2026-13b]`** G. Du, prior v1 Lean 4.36.0 formalization (`math-optimization-problems/c13b-lebesgue-universal-cover-constant` at commit `86cb7c25557828c35db700cd15c971946665e537`).
-- **`[Iqb2026s]`** R. Iqbal, *Upper bound $C_{13b} < 0.84409176$ for Lebesgue's universal covering problem via non-$D_6$ continuous-rotation reduction* (`abdulrahimiqbal/verified-world-records` at commit `a695c319b510efe2c93ae01a31a8d2c41b2223ea`, `examples/lebesgue_13b_ub`).
-- **`[Gu2026]`** A. Gu, *An upper bound $C_{13b} < 0.84408618768656634^*$ for Lebesgue's universal covering problem* (`FireflySentinel/optimization-constants-llm-experiment` at commit `c9a9682a9bdf9cbc73a839953d35ef35eee84a81`, `lebesgue-universal-cover`, MIT License).
+- **`[Iqb2026s]`** R. Iqbal, *Upper bound $C_{13b} < 0.84409176$ for Lebesgue's universal covering problem via non-$D_6$ continuous-rotation reduction* (pinned commit `a695c319b510efe2c93ae01a31a8d2c41b2223ea`, `examples/lebesgue_13b_ub`; full repository URL in `formalization.yaml`).
+- **`[Gu2026]`** A. Gu, *An upper bound $C_{13b} < 0.84408618768656634^*$ for Lebesgue's universal covering problem* (`FireflySentinel`, pinned commit `c9a9682a9bdf9cbc73a839953d35ef35eee84a81`, `lebesgue-universal-cover`, MIT License; full repository URL in `formalization.yaml` and `../THIRD_PARTY_NOTICES.md`).
 - **`[NW2026-13b]`** D. Wright, *A parameter refinement of Gu's convex universal cover* (`d3lefts/d3lefts` at commit `98ae5bb9760579f0a4b05542437d0f9643f8a097`, `research/lebesgue-universal-cover/2026-12-16`).
 - **`[NW2026-13bB]`** D. Wright, *Improved upper bound for the Lebesgue convex universal cover* (`d3lefts/d3lefts` at commit `6ed5545666ff7e7d61780269662422039dff57b9`, `research/optimization-constants/2026-12-16/13b`).
 
