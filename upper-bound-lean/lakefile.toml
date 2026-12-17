@@ -1,6 +1,6 @@
-name = "C13b"
+name = "C13bUB"
 version = "0.1.0"
-defaultTargets = ["Challenge", "Solution", "AxiomAudit"]
+defaultTargets = ["Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -17,7 +17,3 @@ roots = ["Challenge"]
 [[lean_lib]]
 name = "Solution"
 roots = ["Solution"]
-
-[[lean_lib]]
-name = "AxiomAudit"
-roots = ["AxiomAudit"]

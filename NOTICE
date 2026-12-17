@@ -1,14 +1,18 @@
-Lebesgue's Convex Universal Covering Constant (C_13b) — Lean 4.36.0 Formalization
-Copyright (c) 2026 G. Du
+Lebesgue Universal Covering Constant Upper Bound (C_13b < 16881627 / 20000000 = 0.84408135)
 
-This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
-
-Third-Party Attributions:
-- The triangle-area and convex-polygon Lebesgue measure foundation in
-  upper-bound-lean/LebesgueCover/Defs.lean is adapted from
-  MoserWorm/Common/Area.lean and MoserWorm/Common/Defs.lean
-  in ethan-keller/moser-worm-improved-bounds
-  (https://github.com/ethan-keller/moser-worm-improved-bounds,
-   commit 9a3394130fe4f7b1df6ffdeffda16601795d9ce4),
-  Copyright (c) 2026 Ethan Keller, licensed under the Apache License, Version 2.0.
-  Modified for C_13b planar definitions and star-triangulation bounds.
+Attributions:
+1. Planar geometry primitives and triangle-area foundation (`Defs.lean`, `PolygonSound.lean`)
+   adapted from `moser-worm-improved-bounds` (commit 9a3394130fe4f7b1df6ffdeffda16601795d9ce4),
+   Copyright (c) 2026 Ethan Keller, licensed under the Apache License, Version 2.0.
+2. Constant-width completion, interval arithmetic (`IntervalCore.lean`, `IntervalSound.lean`),
+   and polygon area certificate (`CertCore.lean`, `PolygonSound.lean`) adapted from the prior
+   Apache-2.0 `c13b-lebesgue-universal-cover-constant` v1 formalization (commit 86cb7c255578),
+   Copyright (c) 2026 G. Du.
+3. Angle-selection lemma (`g_K(theta) = 0, g_K(theta - delta) g_K(theta + delta) <= 0`) and
+   overall slanted-cut / lower-chord cover structure adapted from
+   `optimization-constants-llm-experiment`
+   (commit c9a9682a9bdf9cbc73a839953d35ef35eee84a81), Copyright (c) 2026 FireflySentinel (Alex Gu),
+   licensed under the MIT License.
+4. Hexagon-side single-point dual (`A_0 = -w`), eliminating the algebraic curve `Gamma` and
+   yielding the single-chord cover (`a = 251/2000, b_V = -37033/1000000, tan(delta/2) = 13/250`,
+   area < 16881627 / 20000000 = 0.84408135), and complete Lean 4.36.0 formalization by G. Du (2026).

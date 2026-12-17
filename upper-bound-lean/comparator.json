@@ -1,7 +1,6 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "enable_nanoda": true,
   "theorem_names": [
     "C13b.c13b_lebesgue_universal_cover_ub"
   ],
@@ -10,5 +9,6 @@
     "propext",
     "Quot.sound",
     "Classical.choice"
-  ]
+  ],
+  "enable_nanoda": true
 }

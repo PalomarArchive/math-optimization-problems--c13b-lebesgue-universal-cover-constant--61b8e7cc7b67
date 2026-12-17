@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 public import Mathlib.Topology.MetricSpace.Isometry
 
 /-!
-# Palomar Challenge: Lebesgue's Convex Universal Covering Constant (`C_13b < 211023203 / 250000000`)
+# Palomar Challenge: Lebesgue's Convex Universal Covering Constant (`C_13b < 16881627 / 20000000`)
 
 Challenge specification for `teorth/optimizationproblems` constant `13b` (Lebesgue's convex
 universal covering constant):
@@ -17,8 +17,8 @@ universal covering constant):
 - `lebesgueUniversalCoverConst` is the infimal Lebesgue area over all convex universal covers.
 
 Target statement (`c13b_lebesgue_universal_cover_ub`):
-`lebesgueUniversalCoverConst < ENNReal.ofReal (211023203 / 250000000)` and existence of an explicit
-convex universal cover `K : Set Plane` with `volume K < ENNReal.ofReal (211023203 / 250000000)`.
+`lebesgueUniversalCoverConst < ENNReal.ofReal (16881627 / 20000000)` and existence of an explicit
+convex universal cover `K : Set Plane` with `volume K < ENNReal.ofReal (16881627 / 20000000)`.
 -/
 
 @[expose] public section
@@ -59,11 +59,11 @@ noncomputable def lebesgueUniversalCoverConst : ℝ≥0∞ :=
   sInf coverAreas
 
 /-- Unconditional upper bound for Lebesgue's convex universal covering constant `C_{13b}`:
-`C_{13b} < 211023203 / 250000000 = 0.8440928120`. -/
+`C_{13b} < 16881627 / 20000000 = 0.84408135`. -/
 theorem c13b_lebesgue_universal_cover_ub :
-    lebesgueUniversalCoverConst < ENNReal.ofReal (211023203 / 250000000 : ℝ) ∧
+    lebesgueUniversalCoverConst < ENNReal.ofReal (16881627 / 20000000 : ℝ) ∧
     ∃ K : Set Plane, IsConvexUniversalCover K ∧
-      volume K < ENNReal.ofReal (211023203 / 250000000 : ℝ) := by
+      volume K < ENNReal.ofReal (16881627 / 20000000 : ℝ) := by
   sorry
 
 end C13b

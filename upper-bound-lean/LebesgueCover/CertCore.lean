@@ -657,7 +657,7 @@ def checkKPolyArea (i0 i1 i2 : Nat) (planes : List ExactPlane) : Bool :=
                 let den := (v1.2.2 * v2.2.2).natAbs
                 sumEdges (v2 :: tl) (acc + divCeilNat (ncr * ONE) den)
           let sr := sumEdges vr.1 0
-          sr.2 && decide (sr.1 * 250000000 < 211023203 * 2 * ONE)
+          sr.2 && decide (sr.1 * 20000000 < 16881627 * 2 * ONE)
 
 
 @[inline] def ratDegEqMod360 (aNum : Int) (aDen : Nat) (bNum : Int) (bDen : Nat) : Bool :=

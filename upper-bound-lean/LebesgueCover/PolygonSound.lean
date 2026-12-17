@@ -556,7 +556,7 @@ private lemma checkKPolyArea_buildVerts_length (prev : ExactPlane) (l : List Exa
 
 theorem exactPoly_volume_lt {i0 i1 i2 : Nat} {planes : List ExactPlane}
     (hchk : checkKPolyArea i0 i1 i2 planes = true) :
-    volume (exactPolySet planes) < ENNReal.ofReal (211023203 / 250000000) := by
+    volume (exactPolySet planes) < ENNReal.ofReal (16881627 / 20000000) := by
   have hO := one_pos_R
   cases hpl : planes with
   | nil => simp [checkKPolyArea, hpl] at hchk
@@ -670,7 +670,7 @@ theorem exactPoly_volume_lt {i0 i1 i2 : Nat} {planes : List ExactPlane}
           | [] => false
           | v0 :: _ =>
             (checkKPolyArea.sumEdges v0 vr.1 0).2 &&
-            decide ((checkKPolyArea.sumEdges v0 vr.1 0).1 * 250000000 < 211023203 * 2 * ONE)) = true := hchk
+            decide ((checkKPolyArea.sumEdges v0 vr.1 0).1 * 20000000 < 16881627 * 2 * ONE)) = true := hchk
     have hokSpan : okSpan = true := by
       by_contra h
       have hbf : okSpan = false := Bool.eq_false_iff.mpr h
@@ -797,7 +797,7 @@ theorem exactPoly_volume_lt {i0 i1 i2 : Nat} {planes : List ExactPlane}
               rw [Int.cast_add, add_div] at hrec_le
               linarith only [hterm, hrec_le]
     set sr := checkKPolyArea.sumEdges v0 vr.1 0
-    have hsr_both : sr.2 = true ∧ sr.1 * 250000000 < 211023203 * 2 * ONE := by
+    have hsr_both : sr.2 = true ∧ sr.1 * 20000000 < 16881627 * 2 * ONE := by
       simp only [hvr_ok, hokSpan, Bool.not_true, Bool.false_eq_true, ↓reduceIte] at hchk_un
       rw [hv_eq] at hchk_un
       simpa [sr, hv_eq, Bool.and_eq_true, decide_eq_true_eq] using hchk_un
@@ -963,19 +963,19 @@ theorem exactPoly_volume_lt {i0 i1 i2 : Nat} {planes : List ExactPlane}
     have hsum_div : (∑ k : Fin m, cross2 (v k) (v (nextIdx k)) / 2) =
         (∑ k : Fin m, cross2 (v k) (v (nextIdx k))) / 2 := by
       rw [Finset.sum_div]
-    have harea_lt : (∑ k : Fin m, cross2 (v k) (v (nextIdx k))) / 2 < 211023203 / 250000000 := by
+    have harea_lt : (∑ k : Fin m, cross2 (v k) (v (nextIdx k))) / 2 < 16881627 / 20000000 := by
       have hsum_bound : ∑ k : Fin m, cross2 (v k) (v (nextIdx k)) ≤ (sr.1 : ℝ) / (ONE : ℝ) := by
         rw [hsum_eq]; simpa using hsum_le
-      have hsr_lt : (sr.1 : ℝ) / (2 * (ONE : ℝ)) < 211023203 / 250000000 := by
+      have hsr_lt : (sr.1 : ℝ) / (2 * (ONE : ℝ)) < 16881627 / 20000000 := by
         rw [div_lt_div_iff₀ (by positivity) (by norm_num)]
-        have hltR : (sr.1 : ℝ) * 250000000 < 211023203 * 2 * (ONE : ℝ) := by exact_mod_cast hsr_both.2
+        have hltR : (sr.1 : ℝ) * 20000000 < 16881627 * 2 * (ONE : ℝ) := by exact_mod_cast hsr_both.2
         linarith only [hltR]
       have hdiv2 : (sr.1 : ℝ) / (ONE : ℝ) / 2 = (sr.1 : ℝ) / (2 * (ONE : ℝ)) := by ring
       linarith only [hsum_bound, hsr_lt, hdiv2]
     calc volume (exactPolySet (p0 :: rest))
         ≤ ENNReal.ofReal (∑ k : Fin m, cross2 (v k) (v (nextIdx k)) / 2) := hvol_le
       _ = ENNReal.ofReal ((∑ k : Fin m, cross2 (v k) (v (nextIdx k))) / 2) := by rw [hsum_div]
-      _ < ENNReal.ofReal (211023203 / 250000000) :=
+      _ < ENNReal.ofReal (16881627 / 20000000) :=
           (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr harea_lt
 
 
