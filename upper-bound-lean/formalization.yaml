@@ -114,6 +114,17 @@ related_formalizations:
       PolygonSound update only the rational area-target constants (retaining
       unused v1 helpers). The 1,209-plane Gibbs/Gamma_L proof is replaced by
       the 373-plane zero-Gamma proof.
+  - id: "https://github.com/ethan-keller/moser-worm-improved-bounds/tree/9a3394130fe4f7b1df6ffdeffda16601795d9ce4"
+    relationship: "adapts"
+    note: >-
+      Planar geometry primitives, triangle-volume foundation, and the
+      star-triangulation area bound (volume_convexPolygon_le) in
+      upper-bound-lean/LebesgueCover/Defs.lean are adapted from
+      MoserWorm/Common/Area.lean and MoserWorm/Common/Defs.lean (Apache-2.0,
+      Copyright (c) 2026 Ethan Keller; see LICENSE, NOTICE, and
+      THIRD_PARTY_NOTICES.md), and are called by
+      upper-bound-lean/LebesgueCover/PolygonSound.lean in the active
+      polygon-area proof.
 
 status:
   scope: >-
