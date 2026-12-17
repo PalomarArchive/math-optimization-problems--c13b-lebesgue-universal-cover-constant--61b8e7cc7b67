@@ -2,20 +2,17 @@
 version: "v0.4"
 
 project:
-  name: "Upper Bound on Lebesgue's Convex Universal Covering Constant (C_13b < 16881627 / 20000000)"
+  name: "Upper Bound on Lebesgue's Convex Universal Covering Constant"
   description: >-
-    Lean 4.36.0 + Mathlib v4.36.0 formalization proving that Lebesgue's convex
+    Lean 4.36.0 and Mathlib v4.36.0 formalization proving that Lebesgue's convex
     universal covering constant C_13b (teorth/optimizationproblems constant 13b)
-    satisfies C_13b < 16881627 / 20000000 = 0.84408135, together with an explicit
-    convex universal cover K (a 373-half-plane outer tangent polygon at Q44
-    fixed-point precision) of 2D Lebesgue measure strictly below
-    16881627 / 20000000. Combining the polygonal angle-selection lemma for the
-    hex-deviation function at delta = 2 * arctan(13 / 250) with a fixed
-    hexagon-side single-point dual (A_0 = -w, H_0 = L(a) - M(D(a))) eliminates
-    the exit-dependent curve Gamma and rules out simultaneous top exits of an
-    orbiform M and its 60-degree reflection S M across a single outer exit
-    triangle using three rational parameters a = 251 / 2000,
-    b_V = -37033 / 1000000, and tan(delta / 2) = 13 / 250.
+    satisfies C_13b < 16881627 / 20000000 = 0.84408135, witnessed by an explicit
+    convex outer polygon defined by 373 outward-rounded Q44 half-planes.
+    Method: angle selection at delta = 2 * arctan(13 / 250) in a regular hexagon
+    of inradius 1/2, plus applying the hexagon support constraint with normal -w
+    to remove the exit-point dependence from Gu's affine lower bound and replace
+    the algebraic curve segment Gamma by a single outer exit triangle
+    (parameters a = 251 / 2000, b_V = -37033 / 1000000, t = 13 / 250).
   authors:
     - "G. Du"
   license: "Apache-2.0"
@@ -25,13 +22,23 @@ project:
 classification:
   arxiv:
     - "math.MG"
-    - "math.OC"
   msc2020:
     - "52C15"
     - "52A10"
     - "52A40"
 
 sources:
+  - title: "The Lebesgue universal covering problem"
+    authors:
+      - "John C. Baez"
+      - "Karine Bagdasaryan"
+      - "Philip Gibbs"
+    id: "https://arxiv.org/abs/1502.01251"
+    type: "paper"
+    location: "Journal of Computational Geometry 6 (2015), no. 1, 288-299"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "[BBG2015] establishes C_13b <= 0.844115297128419059..."
   - title: "An Upper Bound for Lebesgue's Covering Problem"
     authors:
       - "Philip Gibbs"
@@ -40,24 +47,49 @@ sources:
     location: "https://arxiv.org/abs/1810.10089"
     relationship: "adapts"
     author_endorsement: "not-contacted"
-    note: >-
-      Catalog label [Gib2018]. Gives C_13b <= 0.8440935944 and the slanted-cut,
-      six-arc, and reflection geometry of the universal cover.
-  - title: "An upper bound for Lebesgue's universal covering constant (Tao 13b)"
+    note: "[Gib2018] gives C_13b <= 0.8440935944 and the slanted-cut, six-arc, and reflection geometry of the cover."
+  - title: "Upper bound C_13b < 0.84409176 for Lebesgue's universal covering problem via non-D_6 continuous-rotation reduction"
     authors:
-      - "Alex Gu (FireflySentinel)"
-    id: "https://github.com/FireflySentinel/optimization-constants-llm-experiment/tree/c9a9682a9bdf9cbc73a839953d35ef35eee84a81"
+      - "R. Iqbal"
+    id: "https://github.com/abdulrahimiqbal/verified-world-records/tree/a695c319b510efe2c93ae01a31a8d2c41b2223ea/examples/lebesgue_13b_ub"
     type: "other"
-    location: "https://github.com/FireflySentinel/optimization-constants-llm-experiment/tree/c9a9682a9bdf9cbc73a839953d35ef35eee84a81"
+    location: "https://github.com/abdulrahimiqbal/verified-world-records/tree/a695c319b510efe2c93ae01a31a8d2c41b2223ea/examples/lebesgue_13b_ub"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "[Iqb2026s] gives candidate bound C_13b < 0.84409176* (844091759331 / 10^12)."
+  - title: "An upper bound C_13b < 0.84408618768656634 for Lebesgue's universal covering problem"
+    authors:
+      - "Alex Gu"
+    id: "https://github.com/FireflySentinel/optimization-constants-llm-experiment/tree/c9a9682a9bdf9cbc73a839953d35ef35eee84a81/lebesgue-universal-cover"
+    type: "other"
+    location: "https://github.com/FireflySentinel/optimization-constants-llm-experiment/tree/c9a9682a9bdf9cbc73a839953d35ef35eee84a81/lebesgue-universal-cover"
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Catalog label [Gu2026] (MIT License; C_13b < 0.844086187*). Source of the
+      [Gu2026] (FireflySentinel, MIT License; C_13b < 0.84408618768656634*,
+      area in (0.84408618768656608, 0.84408618768656634)). Source of the
       polygonal odd-count angle-selection lemma g_K(theta) = 0,
       g_K(theta - delta) g_K(theta + delta) <= 0 and the three-symmetry
-      lower-left chord placement. Here the exit-dependent dual vector
-      A_0 = L(c_0) - R is replaced by the fixed hexagon normal A_0 = -w,
-      eliminating the algebraic curve Gamma.
+      lower-left chord placement. Using the hexagon constraint with normal -w
+      removes the dependence on the exit point x from Gu's affine lower bound.
+  - title: "A parameter refinement of Gu's convex universal cover"
+    authors:
+      - "D. Wright"
+    id: "https://github.com/d3lefts/d3lefts/tree/98ae5bb9760579f0a4b05542437d0f9643f8a097/research/lebesgue-universal-cover/2026-12-16"
+    type: "other"
+    location: "https://github.com/d3lefts/d3lefts/tree/98ae5bb9760579f0a4b05542437d0f9643f8a097/research/lebesgue-universal-cover/2026-12-16"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "[NW2026-13b] gives candidate bound C_13b < 0.844085539018*."
+  - title: "Improved upper bound for the Lebesgue convex universal cover"
+    authors:
+      - "D. Wright"
+    id: "https://github.com/d3lefts/d3lefts/tree/6ed5545666ff7e7d61780269662422039dff57b9/research/optimization-constants/2026-12-16/13b"
+    type: "other"
+    location: "https://github.com/d3lefts/d3lefts/tree/6ed5545666ff7e7d61780269662422039dff57b9/research/optimization-constants/2026-12-16/13b"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "[NW2026-13bB] gives candidate bound C_13b < 0.84408315331*."
   - title: "Optimization Problems: Constant 13b (Lebesgue's convex universal covering constant)"
     contributors:
       - name: "Damek Davis"
@@ -70,27 +102,23 @@ sources:
     type: "other"
     location: "https://github.com/teorth/optimizationproblems/blob/main/constants/13b.md"
     relationship: "background"
-    author_endorsement: "not-contacted"
-    note: >-
-      Public problem table defining C_13b and tracking prior bounds including
-      [Gib2018] (0.8440935944), [Gu2026] (0.844086187*), and
-      [NW2026-13bB] (0.84408315331*).
+    note: "Catalog definition and history of bounds for constant 13b."
 
 related_formalizations:
-  - id: "https://github.com/math-optimization-problems/c13b-lebesgue-universal-cover-constant/tree/86cb7c255578/upper-bound-lean"
+  - id: "https://github.com/math-optimization-problems/c13b-lebesgue-universal-cover-constant/tree/86cb7c25557828c35db700cd15c971946665e537/upper-bound-lean"
     relationship: "supersedes"
     note: >-
       Prior v1 Lean 4.36.0 formalization [Du2026-13b] proving
-      C_13b < 211023203 / 250000000 = 0.8440928120. Reuses Defs, ConstantWidth,
-      IntervalCore, IntervalSound, CertCore, and PolygonSound (with only the
-      rational area target updated to 16881627 / 20000000) and replaces the
-      1,209-plane Gibbs/Gamma_L proof with the 373-plane zero-Gamma proof.
+      C_13b < 211023203 / 250000000 = 0.844092812. Four reused modules (Defs,
+      ConstantWidth, IntervalCore, IntervalSound) are unchanged; CertCore and
+      PolygonSound update only the rational area-target constants (retaining
+      unused v1 helpers). The 1,209-plane Gibbs/Gamma_L proof is replaced by
+      the 373-plane zero-Gamma proof.
 
 status:
   scope: >-
-    sorry_count covers Solution.lean and its LebesgueCover.* import closure
-    (11 modules); the sole placeholder sorry is in Challenge.lean for Comparator
-    checking.
+    Counts exclude the isolated Comparator placeholder sorry in Challenge.lean
+    and cover Solution.lean plus its 10 LebesgueCover modules.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -111,25 +139,28 @@ automation:
   methods:
     - method: "agent"
       prompting_notes: >-
-        Reuses Defs, ConstantWidth, IntervalCore, IntervalSound, CertCore, and
-        PolygonSound from v1 (86cb7c255578). The three rational parameters
-        (a = 251/2000, b_V = -37033/1000000, t = 13/250) and the 373-half-plane
-        Q44 outer tangent polygon were computed offline in Python using interval
-        arithmetic. AI-assisted formalization and tactic synthesis were used to
-        author AngleSelect.lean, ZeroGammaGeom.lean, ZeroGammaProof.lean, and
-        package metadata. Every geometric inequality, tag check, and polygon
-        area bound is verified inside the Lean 4.36.0 kernel via decide +kernel
-        and standard tactics under standard axioms only.
+        The three rational parameters and 373 outward-rounded Q44 half-planes
+        were generated offline in Python (generation script not included).
+        AI-assisted formalization and tactic synthesis authored AngleSelect,
+        ZeroGammaGeom, ZeroGammaProof, and documentation; geometric and
+        polygon-area soundness lemmas are proved in this project using Mathlib.
+        All numerical certificates are checked in Lean via decide +kernel.
 
 fidelity:
   divergences: >-
-    None. Challenge.lean directly defines planar unit-diameter sets on Complex
-    with Euclidean distance, congruence via Plane isometry equivalences
-    (translations, rotations, and reflections), convex universal covers, and
-    lebesgueUniversalCoverConst as the infimal 2D Lebesgue measure.
+    The catalog (constants/13b.md) quantifies over convex planar sets of
+    diameter exactly 1; Challenge.lean quantifies over all planar sets of
+    diameter at most 1 (HasUnitDiameter). Every such set is contained in a
+    convex body of constant width 1, as proved in ConstantWidth.lean. Covers uses
+    Plane ≃ᵢ Plane (all Euclidean isometries, including reflections and glide
+    reflections), matching the catalog's "congruent copy"; the proof uses
+    reflections explicitly (Challenge.lean's docstring informally says
+    "translation, rotation, or reflection", while the formal type includes all
+    isometries). No measurability assumption is placed on covered sets; the
+    witness K is a finite intersection of closed half-planes.
+    lebesgueUniversalCoverConst is sInf coverAreas in ENNReal (where sInf empty
+    is top), and the theorem directly exhibits a witness K below the bound.
 
 review:
   status: "unreviewed"
-  notes: >-
-    Machine-checked in Lean 4.36.0 under standard axioms only; no independent
-    human or third-party referee report accompanies this formalization.
+  notes: "No independent referee report is included."

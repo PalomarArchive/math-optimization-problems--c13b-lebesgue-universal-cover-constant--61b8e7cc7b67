@@ -7,7 +7,7 @@ public import LebesgueCover.ConstantWidth
 
 Proves that for any continuous `ℓ`-antiperiodic function `g : ℝ → ℝ` (`g (t + ℓ) = -g t`,
 `ℓ > 0`) and `0 < δ < ℓ / 2`, there exists `θ ∈ [0, ℓ]` with `g θ = 0` and
-`g (θ - δ) * g (θ + δ) ≤ 0` (polygonal odd-count argument, Gu 2026 §1.2, MIT License).
+`g (θ - δ) * g (θ + δ) ≤ 0` (polygonal odd-count argument adapted from Gu 2026 §1.2, originally licensed under the MIT License; see `THIRD_PARTY_NOTICES.md`).
 Applies it to `hexDev M` (`ℓ = π / 3`) to inscribe an orbiform `M` in `regHex` with
 `hexDev O (-δ) * hexDev O δ ≤ 0`.
 -/

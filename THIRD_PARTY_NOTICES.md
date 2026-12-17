@@ -1,30 +1,34 @@
 # Third-Party Notices
 
 This repository is licensed under the Apache License, Version 2.0 (see `LICENSE`).
-It incorporates or adapts material from the following third-party sources:
+It incorporates or adapts material from the following sources:
 
-## 1. `moser-worm-improved-bounds` (Apache-2.0)
+## 1. `ethan-keller/moser-worm-improved-bounds` (Apache-2.0)
 
-Planar geometry primitives and the star-triangulation area foundation in
-`upper-bound-lean/LebesgueCover/Defs.lean` and `PolygonSound.lean` are adapted from
-`moser-worm-improved-bounds` (commit `9a3394130fe4f7b1df6ffdeffda16601795d9ce4`),
+`upper-bound-lean/LebesgueCover/Defs.lean` is adapted from `MoserWorm/Common/Area.lean`
+and `MoserWorm/Common/Defs.lean` in
+`https://github.com/ethan-keller/moser-worm-improved-bounds`
+(commit `9a3394130fe4f7b1df6ffdeffda16601795d9ce4`),
 Copyright (c) 2026 Ethan Keller, licensed under the Apache License, Version 2.0.
+`upper-bound-lean/LebesgueCover/PolygonSound.lean` calls `Defs.lean`'s area lemmas
+rather than directly adapting `MoserWorm` source files.
 
 ## 2. `c13b-lebesgue-universal-cover-constant` v1 (Apache-2.0)
 
-Constant-width completion (`ConstantWidth.lean`), Q44 fixed-point interval arithmetic
-(`IntervalCore.lean`, `IntervalSound.lean`), and the polygon area certificate
-(`CertCore.lean`, `PolygonSound.lean`) are adapted from the prior v1 formalization
-(commit `86cb7c255578`), Copyright (c) 2026 G. Du, licensed under the Apache License,
-Version 2.0.
+`Defs.lean`, `ConstantWidth.lean`, `IntervalCore.lean`, `IntervalSound.lean`,
+`CertCore.lean`, and `PolygonSound.lean` derive from the prior v1 formalization
+(commit `86cb7c25557828c35db700cd15c971946665e537`), Copyright (c) 2026 G. Du,
+licensed under the Apache License, Version 2.0. The first four files are unchanged;
+`CertCore.lean` and `PolygonSound.lean` update only the rational area-target constants.
 
-## 3. `optimization-constants-llm-experiment` (MIT License)
+## 3. `FireflySentinel/optimization-constants-llm-experiment` (MIT License)
 
-The polygonal odd-count angle-selection lemma (`AngleSelect.lean`) and the slanted-cut /
-lower-left chord three-symmetry placement structure are adapted from
+The polygonal odd-count angle-selection lemma (`upper-bound-lean/LebesgueCover/AngleSelect.lean`)
+and the slanted-cut / lower-left chord placement structure
+(`upper-bound-lean/LebesgueCover/ZeroGammaProof.lean`) are adapted from
 `https://github.com/FireflySentinel/optimization-constants-llm-experiment`
-(commit `c9a9682a9bdf9cbc73a839953d35ef35eee84a81`). The full MIT License text is
-reproduced below:
+(commit `c9a9682a9bdf9cbc73a839953d35ef35eee84a81`, `lebesgue-universal-cover`).
+The full MIT License text is reproduced below:
 
 ```text
 MIT License

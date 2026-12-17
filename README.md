@@ -1,45 +1,57 @@
-# Upper Bound on Lebesgue's Convex Universal Covering Constant (`C_13b < 16881627 / 20000000`)
+# Upper Bound on Lebesgue's Convex Universal Covering Constant
 
-Machine-checked Lean 4.36.0 proof that Lebesgue's convex universal covering constant satisfies
+We prove in Lean 4.36.0 (`Mathlib v4.36.0`) that Lebesgue's convex universal covering constant $C_{13b}$ ([`teorth/optimizationproblems` constant `13b`](https://teorth.github.io/optimizationproblems/constants/13b.html)) satisfies
 
-`C_13b < 16881627 / 20000000 = 0.84408135`
+$$C_{13b} < \frac{16881627}{20000000} = 0.84408135$$
 
-together with an explicit convex universal cover `K : Set ℂ` of Lebesgue measure strictly below
-`16881627 / 20000000`.
+and exhibit an explicit convex universal cover `K : Set ℂ` (a convex outer polygon defined by 373 outward-rounded Q44 half-planes) whose 2D Lebesgue measure is strictly below this bound.
 
-## Parameters and Method
+## Prior Upper Bounds (`constants/13b.md`)
 
-1. **Constant-width completion and angle selection (`ConstantWidth.lean`, `AngleSelect.lean`)**:
-   Every planar set `S ⊆ ℂ` of diameter at most `1` embeds in a constant-width orbiform `M`.
-   Using the polygonal odd-count angle-selection lemma for the `π/3`-antiperiodic hex-deviation
-   `hexDev M`, `M` is placed in the unit-inradius regular hexagon `regHex` with
-   `hexDev M (-δ) * hexDev M δ ≤ 0`, where `δ = 2 * arctan(13 / 250)`.
-2. **Zero-`Γ` single-chord outer polygon (`ZeroGammaData.lean`, `ZeroGammaGeom.lean`)**:
-   With `a = 251 / 2000`, `b_V = -37033 / 1000000`, `t = 13 / 250`, the cover `K` is an explicit
-   373-half-plane convex outer tangent polygon (`ZG_PLANES`, `FBITS = 44`) certified strictly below
-   `16881627 / 20000000` by `exactPoly_volume_lt` and kernel reduction (`decide +kernel`).
-3. **Hexagon-side single-point dual (`ZeroGammaProof.lean`)**:
-   Replacing the exit-dependent dual vector with the fixed hexagon normal `A_0 = -w` together with
-   `H_0 = L(a) - M(D(a))` yields an `x`-independent affine lower bound
-   `hexDev M δ ≥ m_0 + gz · (y - V)` valid for all `y ∈ S M`. This rules out simultaneous top exits
-   of `M` and its `60°` reflection `S M` across the single outer exit triangle `Δ(I_0, V, W_A)`,
-   eliminating the intermediate algebraic curve `Γ` while leaving `m_0 > 1.0e-6`. Lower-left exits
-   across `Δ(U_e, T_e, C_LL)` are resolved by the three standard hexagon symmetries.
+Asterisks (`*`) mark unrefereed candidate entries on `constants/13b.md`.
 
-## Structure (`upper-bound-lean/`)
+| Upper Bound | Reference | Notes |
+| :--- | :--- | :--- |
+| $\le 0.844115297128419059\dots$ | `[BBG2015]` | Computer-assisted bound (Baez–Bagdasaryan–Gibbs) |
+| $\le 0.8440935944$ | `[Gib2018]` | Certified record (Gibbs) |
+| $< 211023203/250000000 = 0.844092812^*$ | `[Du2026-13b]` | Prior v1 Lean 4.36.0 formalization in this repo (`86cb7c255578`, 1,209 half-planes) |
+| $< 0.84409176^*$ | `[Iqb2026s]` | Unrefereed candidate (`844091759331 / 10^12`) |
+| $< 0.84408618768656634^*$ | `[Gu2026]` | Unrefereed candidate (area in $(0.84408618768656608, 0.84408618768656634)$) |
+| $< 0.844085539018^*$ | `[NW2026-13b]` | Unrefereed candidate (parameter refinement of `[Gu2026]`) |
+| $< 0.84408315331^*$ | `[NW2026-13bB]` | Unrefereed candidate (parameter refinement of `[Gu2026]`) |
+| $< 16881627/20000000 = 0.84408135$ | This work (v2) | Lean 4.36.0 formalization (373 outward-rounded Q44 half-planes; below `[NW2026-13bB]` by $1.80331 \times 10^{-6}$ and `[Gib2018]` by $1.22444 \times 10^{-5}$) |
 
-- `Challenge.lean` — standalone Palomar specification (`C13b.c13b_lebesgue_universal_cover_ub`).
-- `Solution.lean` — entry point importing `LebesgueCover.ZeroGammaProof`.
-- `LebesgueCover/Defs.lean`, `ConstantWidth.lean` — Euclidean plane, orbiform completion, `regHex`.
-- `LebesgueCover/IntervalCore.lean`, `IntervalSound.lean` — `FBITS = 44` interval arithmetic.
-- `LebesgueCover/CertCore.lean`, `PolygonSound.lean` — exact polygon area certificate (`< 16881627 / 20000000`).
-- `LebesgueCover/AngleSelect.lean` — angle-selection lemma.
-- `LebesgueCover/ZeroGammaData.lean` — 373 tagged `FBITS = 44` planes and `zg_area_ok`.
-- `LebesgueCover/ZeroGammaGeom.lean` — exact geometry, enclosures, scalar and tag certificates.
-- `LebesgueCover/ZeroGammaProof.lean` — universality proof and final theorem.
+## Method Overview
+
+1. **Constant-width completion and angle selection**: Every planar set $S \subseteq \mathbb{C}$ of diameter at most $1$ is contained in a convex body $M$ of constant width $1$. Adapting the polygonal odd-count angle-selection lemma of `[Gu2026]` for the $\pi/3$-antiperiodic hexagon-deviation function `hexDev M`, $M$ is placed in the regular hexagon `regHex` of **inradius $1/2$** (width $1$ between opposite parallel sides) with `hexDev M (-δ) * hexDev M δ ≤ 0`, where $\delta = 2\arctan(13/250)$.
+2. **Polygonal cover construction**: Using rational parameters $a = 251/2000$, $b_V = -37033/1000000$, and $t = \tan(\delta/2) = 13/250$, the cover $K$ is constructed as a convex outer polygon defined by 373 outward-rounded Q44 (`ONE = 2^44`) half-planes (replacing the continuous curve segment $\Gamma$ of `[Gu2026]` in the geometric construction by a single outer exit triangle, while discretizing the boundary with outward-rounded half-planes). Its Lebesgue area is bounded strictly below $16881627/20000000$ by `exactPoly_volume_lt`.
+3. **Excluding simultaneous top exits**: In `[Gu2026]`, the dual vectors $A_0 = L(c_0) - R$ and $H_0 = L(c_0) - M(d_0)$ are fixed, while the dual lower bound retains a projection term depending on the exit point $x$. Here, applying the hexagon support constraint $(-w) \cdot z \le 1/2$ (together with `H0_R = L(a) - M(D(a))`) removes the dependence on $x$ from the affine lower bound, yielding `hexDev M δ ≥ m_0 + gz · (y - V)` for all points $y$ of the reflection of $M$ across the line at angle $\pi/3$ (`S_R` in `ZeroGammaProof.lean`). This rules out simultaneous top exits across the outer exit triangle (vertices `I0_R`, `V_R`, `WA_R`) with Lean-certified `m_0 > 0` (numerically $m_0 \approx 1.006 \times 10^{-6}$, though Lean formally checks only `0 < m0_R`). Lower-left exits across the lower exit triangle (vertices `Ue_R`, `Te_R`, `CLL_R`) are handled by three symmetries of the regular hexagon (two reflections and a rotation by $2\pi/3$).
+
+## Layout and Building
+
+| Entry | Role |
+| :--- | :--- |
+| [`upper-bound-lean/Challenge.lean`](upper-bound-lean/Challenge.lean) | Target specification `C13b.c13b_lebesgue_universal_cover_ub` |
+| [`upper-bound-lean/Solution.lean`](upper-bound-lean/Solution.lean) | Proof entry point (does not import `Challenge.lean`) |
+| [`upper-bound-lean/comparator.json`](upper-bound-lean/comparator.json) | Comparator configuration |
+| [`upper-bound-lean/README.md`](upper-bound-lean/README.md) | Detailed module overview, verification notes, and references |
+
+```bash
+cd upper-bound-lean
+lake exe cache get
+lake build Challenge Solution
+```
+
+## Integrity
+
+`SHA256SUMS.txt` at the repository root covers all tracked files across the repository outside itself (`25` entries). `upper-bound-lean/SHA256SUMS.txt` covers only files inside `upper-bound-lean/` outside itself (`18` entries).
+
+## AI Assistance
+
+Prepared with AI assistance.
+
+---
 
 ## License and Attribution
 
-Apache License 2.0; see `LICENSE` and `NOTICE` for full attributions (including MIT-licensed angle
-selection and cover structure from Alex Gu / FireflySentinel, 2026, and Apache-2.0 planar geometry
-primitives from Ethan Keller, 2026).
+Licensed under [Apache License 2.0](LICENSE). See [LICENSE](LICENSE), [NOTICE](NOTICE), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) (which reproduces the MIT License text for the adapted material from `[Gu2026]`).
